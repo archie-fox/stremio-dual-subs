@@ -1,0 +1,16 @@
+{
+  "name": "stremio-dual-subs",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Stremio addon: Chinese + English subtitles, with optional pinyin, merged into one track",
+  "scripts": {
+    "test": "node test/smoke.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "pinyin-pro": "^3.29.5"
+  }
+}
