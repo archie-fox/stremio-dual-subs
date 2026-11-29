@@ -1,16 +1,21 @@
 {
   "name": "stremio-dual-subs",
-  "version": "0.2.0",
+  "version": "0.7.0",
   "private": true,
   "type": "module",
   "description": "Stremio addon: Chinese + English subtitles, with optional pinyin, merged into one track",
   "scripts": {
-    "test": "node test/smoke.js"
+    "start": "node server.js",
+    "test": "node test/pinyin.js && node test/smoke.js"
   },
   "engines": {
     "node": ">=20"
   },
   "dependencies": {
+    "@pinyin-pro/data": "^1.3.1",
+    "@vercel/functions": "^3.12.0",
     "pinyin-pro": "^3.29.5"
-  }
+  },
+  "license": "MIT",
+  "repository": "github:archie-fox/stremio-dual-subs"
 }
