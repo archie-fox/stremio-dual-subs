@@ -1,6 +1,6 @@
 <img src="assets/logo.png" width="96" alt="">
 
-# Dual Subs 中文+English
+# Dual Subs
 
 A Stremio addon that shows Chinese and English subtitles at the same time, with optional pinyin.
 
@@ -120,6 +120,8 @@ With a linked stream addon:
 
 Stremio addons are web services: the app on your TV calls the addon over the internet, so the code has to run on a server somewhere. It does not have to be this one.
 
+The addon is a plain Node server with no build step. Nothing in it needs Vercel: that is just the easiest free host. `api/index.js` and `vercel.json` are the only Vercel-specific files, and the one Vercel package is optional.
+
 **Vercel (free, works on every device)**
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Farchie-fox%2Fstremio-dual-subs)
@@ -167,15 +169,16 @@ SRC=<stream addon manifest link> node test/smoke.js movie tt0441773 "<video file
 
 | File | Role |
 | --- | --- |
-| `api/index.js` | HTTP routes: install page, manifest, logo, subtitle list, merged file |
+| `lib/handler.js` | HTTP routes: install page, manifest, logo, subtitle list, merged file |
 | `server.js` | Standalone server for local use, Docker and self-hosting |
+| `api/index.js`, `vercel.json` | Vercel entry point and settings. Not used elsewhere |
 | `lib/addon.js` | Picks subtitle pairs, syncs them and builds the tracks |
 | `lib/opensubs.js` | OpenSubtitles search and download |
 | `lib/subs.js` | SRT/ASS parsing, alignment, merging |
 | `lib/pinyin.js` | Pinyin for a Chinese line: word dictionary plus rules for spoken Mandarin |
 | `lib/source.js` | Finds the playing file through the linked stream addon |
 | `lib/mkv.js` | Reads a Matroska file's tracks and subtitle timing over range requests |
-| `lib/cache.js` | Result cache: memory, plus Vercel Runtime Cache when deployed there |
+| `lib/cache.js` | Result cache: in memory, plus the host's shared cache on Vercel |
 | `lib/page.js` | The install page |
 
 ## Licence
