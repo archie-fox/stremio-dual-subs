@@ -1,12 +1,13 @@
 {
   "name": "stremio-dual-subs",
-  "version": "0.7.1",
+  "version": "0.9.0",
   "private": true,
   "type": "module",
   "description": "Dual Subs: a Stremio addon that shows Chinese and English subtitles together, with optional pinyin",
   "scripts": {
     "start": "node server.js",
-    "test": "node test/pinyin.js && node test/smoke.js"
+    "test": "npm run test:offline && node test/smoke.js",
+    "test:offline": "node test/unit.js && node test/pinyin.js"
   },
   "engines": {
     "node": ">=20"

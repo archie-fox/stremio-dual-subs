@@ -58,3 +58,10 @@ export const CASES = [
   ['著名', 'zhù míng'], ['了', 'le'], ['你干嘛', 'nǐ gàn má'], ['衣服很干', 'yī fu hěn gān'], ['我受不了了', 'wǒ shòu bu liǎo le'],
   ['我应该去', 'wǒ yīng gāi qù'], ['好啦', 'hǎo la'], ['卷轴', 'juàn zhóu'], ['压轴', 'yā zhòu'], ['吃了吗', 'chī le ma'],
 ];
+
+// Whole lines, to check how syllables are grouped into words.
+export const WORDS = [
+  ['我的朋友', 'wǒ de péngyou'], ['你是谁', 'nǐ shì shéi'], ['我们走吧', 'wǒmen zǒu ba'], ['为什么', 'wèishénme'],
+  ['一点儿', 'yìdiǎnr'], ['认真地做', 'rènzhēn de zuò'], ['你得走了', 'nǐ děi zǒu le'], ['我总得试试', 'wǒ zǒng děi shìshi'],
+  ['可爱', "kě'ài"], ['女儿', "nǚ'ér"], ['算了', 'suàn le'], ['对不起', 'duìbuqǐ'], ['OK，谢谢你', 'xièxie nǐ'],
+];

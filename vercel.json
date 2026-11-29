@@ -1,5 +1,5 @@
 {
   "regions": ["syd1"],
-  "rewrites": [{ "source": "/(.*)", "destination": "/api" }],
-  "functions": { "api/index.js": { "maxDuration": 60, "includeFiles": "assets/logo.png" } }
+  "rewrites": [{ "source": "/(.*)", "destination": "/api?__path=/$1" }],
+  "functions": { "api/index.js": { "maxDuration": 120, "includeFiles": "assets/logo.png" } }
 }
